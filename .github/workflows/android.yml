@@ -23,7 +23,9 @@ jobs:
           sudo apt-mark hold unityhub
           sudo rm -rf /opt/unityhub
           sudo ln -s /usr/lib/unityhub /opt/unityhub
-          ls -la /opt/unityhub/resources/app.asar
+          printf '#!/bin/bash\nxvfb-run --auto-servernum /opt/unityhub/unityhub --no-sandbox "$@" 2>/dev/null\n' | sudo tee /usr/bin/unity-hub > /dev/null
+          sudo chmod +x /usr/bin/unity-hub
+          unity-hub --headless help || true
       - uses: RageAgainstThePixel/unity-setup@v2
         with:
           build-targets: Android
