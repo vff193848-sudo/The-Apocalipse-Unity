@@ -9,14 +9,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jlumbroso/free-disk-space@v1.3.1
-      - uses: game-ci/unity-builder@v4
-        env:
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      - uses: RageAgainstThePixel/unity-setup@v1
         with:
-          targetPlatform: Android
-          buildMethod: BuildScript.BuildAndroid
+          build-targets: Android
+      - uses: RageAgainstThePixel/activate-unity-license@v1
+        with:
+          license: Personal
+          username: ${{ secrets.UNITY_EMAIL }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+      - uses: RageAgainstThePixel/unity-action@v1
+        with:
+          build-target: Android
+          args: -quit -batchmode -executeMethod BuildScript.BuildAndroid
       - uses: actions/upload-artifact@v4
         if: always()
         with:
