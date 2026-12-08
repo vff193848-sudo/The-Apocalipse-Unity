@@ -9,7 +9,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jlumbroso/free-disk-space@v1.3.1
-      - run: sudo apt-get update && sudo apt-get install -y xvfb
+        with:
+          large-packages: false
+          tool-cache: false
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libfuse2
       - uses: RageAgainstThePixel/unity-setup@v1
         with:
           build-targets: Android
