@@ -3,16 +3,23 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack game
+        run: |
+          cat Game/jogo.part0 Game/jogo.part1 Game/jogo.part2 > jogo.zip
+          unzip -o jogo.zip
+          rm -f Assets/Scripts/Boot.cs Assets/Scripts/Boot.cs.meta
       - uses: jlumbroso/free-disk-space@v1.3.1
         with:
           large-packages: false
           tool-cache: false
-      - name: Instalar Unity Hub 3.22.6
+      - name: Install Unity Hub 3.22.6
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb libfuse2 gnupg wget
@@ -25,7 +32,6 @@ jobs:
           sudo ln -s /usr/lib/unityhub /opt/unityhub
           printf '#!/bin/bash\nxvfb-run --auto-servernum /opt/unityhub/unityhub --no-sandbox "$@" 2>/dev/null\n' | sudo tee /usr/bin/unity-hub > /dev/null
           sudo chmod +x /usr/bin/unity-hub
-          unity-hub --headless help || true
       - uses: RageAgainstThePixel/unity-setup@v2
         with:
           build-targets: Android
@@ -44,3 +50,12 @@ jobs:
         with:
           name: TheApocalipse-APK
           path: build/Android
+      - name: Publish APK to Release folder
+        run: |
+          mkdir -p Release
+          cp build/Android/TheApocalipse.apk Release/The-Apocalipse.apk
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -f Release/The-Apocalipse.apk
+          git commit -m "Release APK [skip ci]"
+          git push
