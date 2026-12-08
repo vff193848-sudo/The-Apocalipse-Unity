@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 26
+  companyName: Eo_Nzx
+  productName: The Apocalipse
+  defaultScreenOrientation: 3
+  bundleVersion: 0.10.20-Beta
+  applicationIdentifier:
+    Android: com.eonzx.theapocalipse.unity
+  AndroidBundleVersionCode: 1
+  AndroidMinSdkVersion: 24
+  AndroidTargetSdkVersion: 34
+  AndroidTargetArchitectures: 3
+  scriptingBackend:
+    Android: 1
